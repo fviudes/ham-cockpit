@@ -409,19 +409,42 @@ async function linuxLive(): Promise<LiveIf[]> {
   } catch {
     /* */
   }
-  try {
-    const { stdout } = await execFileAsync("iwgetid", ["-r"], { timeout: 3_000 });
-    const ssid = String(stdout || "").trim();
-    const wifi = ifs.find((i) => i.kind === "wifi") || ifs.find((i) => /^wlan/i.test(i.name));
-    if (wifi && ssid) {
-      wifi.ssid = ssid;
-      wifi.kind = "wifi";
-      wifi.connected = true;
+  for (const cand of ifs.filter((i) => i.kind === "wifi" || /^wlan/i.test(i.name))) {
+    cand.kind = "wifi";
+    const ssid = await linuxWifiSsid(cand.name);
+    if (ssid) {
+      cand.ssid = ssid;
+      if (cand.ip) cand.connected = true;
     }
+  }
+  return ifs;
+}
+
+async function linuxWifiSsid(iface: string): Promise<string> {
+  try {
+    const { stdout } = await execFileAsync("iwgetid", ["-r", "-i", iface], { timeout: 3_000 });
+    const ssid = String(stdout || "").trim();
+    if (ssid) return ssid;
+  } catch {
+    /* wireless-tools ausente na imagem */
+  }
+  try {
+    const { stdout } = await execFileAsync("iw", ["dev", iface, "info"], { timeout: 3_000 });
+    const m = String(stdout || "").match(/^\s*ssid\s+(.+)$/im);
+    if (m?.[1]?.trim()) return m[1].trim();
   } catch {
     /* */
   }
-  return ifs;
+  try {
+    const { stdout } = await execFileAsync("nmcli", ["-g", "GENERAL.CONNECTION", "device", "show", iface], {
+      timeout: 3_000,
+    });
+    const conn = String(stdout || "").trim();
+    if (conn && conn !== "--" && conn !== "Ham-Cockpit-AP" && conn !== "Hotspot") return conn;
+  } catch {
+    /* */
+  }
+  return "";
 }
 
 function prefixToMask(prefix: number) {

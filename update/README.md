@@ -2,7 +2,7 @@
 
 Pasta **pública** lida pelo card **Ham Cockpit** em Admin → Atualização.
 
-Versão atual neste canal: **0.1.20.02** (`version.json`).
+Versão atual neste canal: **0.1.20.03** (`version.json`).
 
 ## Versionamento
 
@@ -22,12 +22,12 @@ Cada pacote OTA é **cumulativo**: substitui o console inteiro. Basta aplicar a 
 
 ```json
 {
-  "version": "0.1.20.02",
+  "version": "0.1.20.03",
   "channel": "main",
-  "file": "ham-cockpit-0.1.20.02.tgz",
-  "sha256": "739d34579b41219b0f41b3f5bc6287753adf01766fb3bb5e464fb936ff0c9f26",
-  "bytes": 5219858,
-  "notes": "OTA 0.1.20.02: heal Wi-Fi após atualização e adia kiosk HDMI durante o apply."
+  "file": "ham-cockpit-0.1.20.03.tgz",
+  "sha256": "e6a689de00ef5fa3f2c9969ad84798c58bebdfd51594ced1e137962f89954cbf",
+  "bytes": 5220035,
+  "notes": "OTA 0.1.20.03: status Wi-Fi no console usa iw/nmcli quando iwgetid não está instalado."
 }
 ```
 
