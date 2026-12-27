@@ -54,6 +54,7 @@ const BIN_FROM_STATION = [
   "ham-cockpit-watch.sh",
   "ham-cockpit-net-failover.sh",
   "hdmi-connected.sh",
+  "ota-wifi-heal.sh",
 ];
 
 const BIN_EXTRA = [

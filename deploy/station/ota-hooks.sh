@@ -455,7 +455,14 @@ if [[ -d "$ROOT/systemd" ]]; then
   fi
   if [[ -x /opt/ham-cockpit/bin/hdmi-connected.sh ]] && /opt/ham-cockpit/bin/hdmi-connected.sh; then
     systemctl enable ham-cockpit-vfo.service ham-cockpit-vfo-idle.service 2>/dev/null || true
-    systemctl restart ham-cockpit-vfo.service 2>/dev/null || true
+    # Durante OTA o Chromium no HDMI pesa no Pi e pode derrubar o wlan — adia o kiosk.
+    if [[ "${HC_OTA_APPLY:-}" == "1" ]] && command -v systemd-run >/dev/null 2>&1; then
+      systemd-run --quiet --collect --on-active=90s \
+        systemctl restart ham-cockpit-vfo.service >/dev/null 2>&1 \
+        || systemctl restart ham-cockpit-vfo.service 2>/dev/null || true
+    else
+      systemctl restart ham-cockpit-vfo.service 2>/dev/null || true
+    fi
   fi
   if [[ -f /etc/systemd/system/nextiondriver.service ]]; then
     systemctl enable nextiondriver.service 2>/dev/null || true
@@ -1360,6 +1367,20 @@ if [[ -x /opt/ham-cockpit/bin/lextel-bt && -f /opt/lextel/config.json ]]; then
       >/dev/null 2>&1 || echo "ota-hooks: AVISO — reconnect do Lextel pós-restart não agendou" >&2
   else
     nohup /opt/ham-cockpit/bin/lextel-bt reconnect-after-restart >/dev/null 2>&1 &
+  fi
+fi
+
+if [[ -f "$ROOT/bin/ota-wifi-heal.sh" ]]; then
+  safe_install -m 0755 "$ROOT/bin/ota-wifi-heal.sh" /opt/ham-cockpit/bin/ota-wifi-heal.sh
+  sed -i 's/\r$//' /opt/ham-cockpit/bin/ota-wifi-heal.sh 2>/dev/null || true
+fi
+if [[ "${HC_OTA_APPLY:-}" == "1" && -x /opt/ham-cockpit/bin/ota-wifi-heal.sh ]]; then
+  if command -v systemd-run >/dev/null 2>&1; then
+    systemd-run --quiet --collect --on-active=50s \
+      /opt/ham-cockpit/bin/ota-wifi-heal.sh >/dev/null 2>&1 \
+      || echo "ota-hooks: AVISO — heal Wi‑Fi pós-OTA não agendou" >&2
+  else
+    nohup bash -c 'sleep 50; /opt/ham-cockpit/bin/ota-wifi-heal.sh' >/dev/null 2>&1 &
   fi
 fi
 

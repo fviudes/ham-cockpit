@@ -2,7 +2,7 @@
 
 Pasta **pública** lida pelo card **Ham Cockpit** em Admin → Atualização.
 
-Versão atual neste canal: **0.1.20.01** (`version.json`).
+Versão atual neste canal: **0.1.20.02** (`version.json`).
 
 ## Versionamento
 
@@ -22,12 +22,12 @@ Cada pacote OTA é **cumulativo**: substitui o console inteiro. Basta aplicar a 
 
 ```json
 {
-  "version": "0.1.20.01",
+  "version": "0.1.20.02",
   "channel": "main",
-  "file": "ham-cockpit-0.1.20.01.tgz",
-  "sha256": "1c36ea221baed2898f57fc171aa6ab3807b665c177df45eba2b04bfeacafc466",
-  "bytes": 5219116,
-  "notes": "OTA 0.1.20.01: cockpit HDMI com detecção de monitor, hot-plug e tela VFO com cabeçalho da estação."
+  "file": "ham-cockpit-0.1.20.02.tgz",
+  "sha256": "739d34579b41219b0f41b3f5bc6287753adf01766fb3bb5e464fb936ff0c9f26",
+  "bytes": 5219858,
+  "notes": "OTA 0.1.20.02: heal Wi-Fi após atualização e adia kiosk HDMI durante o apply."
 }
 ```
 

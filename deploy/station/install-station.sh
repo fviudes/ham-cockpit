@@ -81,6 +81,7 @@ install -o root -g root -m 0755 "$HERE/vfo-display-ctl" /opt/ham-cockpit/bin/vfo
 install -o root -g root -m 0755 "$HERE/vfo-display-kiosk" /opt/ham-cockpit/bin/vfo-display-kiosk
 install -o root -g root -m 0755 "$HERE/vfo-display-idle" /opt/ham-cockpit/bin/vfo-display-idle
 install -o root -g root -m 0755 "$HERE/hdmi-connected.sh" /opt/ham-cockpit/bin/hdmi-connected.sh
+install -o root -g root -m 0755 "$HERE/ota-wifi-heal.sh" /opt/ham-cockpit/bin/ota-wifi-heal.sh
 if [[ -f "$HERE/udev/99-ham-cockpit-hdmi.rules" ]]; then
   install -m 0644 "$HERE/udev/99-ham-cockpit-hdmi.rules" /etc/udev/rules.d/99-ham-cockpit-hdmi.rules
   udevadm control --reload-rules 2>/dev/null || true
