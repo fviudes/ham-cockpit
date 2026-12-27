@@ -80,6 +80,11 @@ install -o root -g root -m 0755 "$HERE/station-support-vpn" /opt/ham-cockpit/bin
 install -o root -g root -m 0755 "$HERE/vfo-display-ctl" /opt/ham-cockpit/bin/vfo-display-ctl
 install -o root -g root -m 0755 "$HERE/vfo-display-kiosk" /opt/ham-cockpit/bin/vfo-display-kiosk
 install -o root -g root -m 0755 "$HERE/vfo-display-idle" /opt/ham-cockpit/bin/vfo-display-idle
+install -o root -g root -m 0755 "$HERE/hdmi-connected.sh" /opt/ham-cockpit/bin/hdmi-connected.sh
+if [[ -f "$HERE/udev/99-ham-cockpit-hdmi.rules" ]]; then
+  install -m 0644 "$HERE/udev/99-ham-cockpit-hdmi.rules" /etc/udev/rules.d/99-ham-cockpit-hdmi.rules
+  udevadm control --reload-rules 2>/dev/null || true
+fi
 install -o root -g root -m 0755 "$HERE/ldg-serial" /opt/ham-cockpit/bin/ldg-serial
 install -o root -g root -m 0755 "$ROOT/deploy/mmdvm/mmdvm-ctl" /opt/ham-cockpit/bin/mmdvm-ctl
 install -o root -g root -m 0755 "$ROOT/deploy/hamlib/ampctld-spe" /opt/ham-cockpit/bin/ampctld-spe
@@ -306,7 +311,7 @@ if [[ -x /opt/ham-cockpit/bin/build-hc-mmdvm-decode.sh ]]; then
   bash /opt/ham-cockpit/bin/build-hc-mmdvm-decode.sh 2>/dev/null \
     || echo "install: AVISO — hc-mmdvm-decode não compilou (mbelib na primeira boot)"
 fi
-sed -i 's/\r$//' /opt/ham-cockpit/bin/hc-mmdvm-voice-pump.sh /opt/ham-cockpit/bin/mmdvm-pc-audio.sh 2>/dev/null || true
+sed -i 's/\r$//' /opt/ham-cockpit/bin/hc-mmdvm-voice-pump.sh /opt/ham-cockpit/bin/mmdvm-pc-audio.sh /opt/ham-cockpit/bin/hdmi-connected.sh 2>/dev/null || true
 systemctl enable ham-cockpit-mmdvm-voice.service 2>/dev/null || true
 systemctl restart ham-cockpit-mmdvm-voice.service 2>/dev/null || true
 mkdir -p /etc/modules-load.d
@@ -468,6 +473,9 @@ if [[ "${MMDVM_BUILD_BINARIES:-auto}" != "0" ]]; then
 fi
 install -m 0644 "$HERE/ham-cockpit-vfo.service" /etc/systemd/system/ham-cockpit-vfo.service
 install -m 0644 "$HERE/ham-cockpit-vfo-idle.service" /etc/systemd/system/ham-cockpit-vfo-idle.service
+if /opt/ham-cockpit/bin/hdmi-connected.sh 2>/dev/null; then
+  systemctl restart ham-cockpit-vfo.service 2>/dev/null || true
+fi
 # VPN de suporte: unit instalada, mas não habilitada. O botão do console é quem liga.
 # Sem o binário a unit morre 203/EXEC. O pacote já está em packages.list; aqui cobre estação antiga.
 if [[ ! -x /usr/sbin/openvpn ]] && command -v apt-get >/dev/null 2>&1; then

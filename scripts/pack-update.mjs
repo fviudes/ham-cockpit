@@ -53,6 +53,7 @@ const BIN_FROM_STATION = [
   "ftx-encode.c",
   "ham-cockpit-watch.sh",
   "ham-cockpit-net-failover.sh",
+  "hdmi-connected.sh",
 ];
 
 const BIN_EXTRA = [
@@ -207,6 +208,11 @@ function main() {
   cpSync(join(STATION, "sudoers-hamcockpit"), join(stage, "sudoers-hamcockpit"));
   cpSync(join(ROOT, "VERSION"), join(stage, "VERSION"));
   cpSync(join(STATION, "versions.json"), join(stage, "versions.json"));
+  const udevRules = join(STATION, "udev", "99-ham-cockpit-hdmi.rules");
+  if (existsSync(udevRules)) {
+    mkdirSync(join(stage, "udev"), { recursive: true });
+    cpSync(udevRules, join(stage, "udev", "99-ham-cockpit-hdmi.rules"));
+  }
 
   for (const name of BIN_FROM_STATION) {
     const src = join(STATION, name);

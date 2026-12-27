@@ -10,7 +10,7 @@ import { Chip, ConsoleSelect, Lcd, PanelTitle } from "./widgets";
 const AGC = ["OFF", "FAST", "MID", "SLOW"] as const;
 const PRE = ["OFF", "ON1", "ON2"] as const;
 
-export function VfoPanel() {
+export function VfoPanel({ hdmiKiosk = false }: { hdmiKiosk?: boolean }) {
   const { s, setS, setFreq, tx, pushLog } = useConsole();
   const radioMon = usePcMonitorPanel("radio");
   const bleReady = s.ic705.phase === "ready" && s.ic705.ble;
@@ -118,7 +118,14 @@ export function VfoPanel() {
       {/* Mesmas classes do título "MMDVM Painel" (PanelTitle). */}
       <PanelTitle
         monitor={
-          <PanelMonitorButton on={radioMon.on} busy={radioMon.busy} onClick={() => void radioMon.toggle()} title={radioMon.hint} />
+          hdmiKiosk ? undefined : (
+            <PanelMonitorButton
+              on={radioMon.on}
+              busy={radioMon.busy}
+              onClick={() => void radioMon.toggle()}
+              title={radioMon.hint}
+            />
+          )
         }
       >
         {radioTitle}

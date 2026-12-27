@@ -7,8 +7,10 @@ const dict = {
   pt: {
     brand: "Ham Cockpit",
     tagline: "Gateway da estação",
-    version: "v0.1.20",
+    version: "v0.1.20.01",
     vfoHdmiExit: "Tecle CTRL+X para sair para o console",
+    hdmiBootWait: "Iniciando cockpit da estação no monitor…",
+    hdmiMmdvmOn: "MMDVM ativo",
     loginTitle: "Acessar o console",
     loginHint: "SSID Ham-Cockpit-A4F2 · 192.168.4.1",
     loginDefault: "Padrão: admin / 1234",
@@ -1018,8 +1020,10 @@ const dict = {
   en: {
     brand: "Ham Cockpit",
     tagline: "Station gateway",
-    version: "v0.1.20",
+    version: "v0.1.20.01",
     vfoHdmiExit: "Press CTRL+X to return to the console",
+    hdmiBootWait: "Starting the station cockpit on the display…",
+    hdmiMmdvmOn: "MMDVM running",
     loginTitle: "Sign in to the console",
     loginHint: "SSID Ham-Cockpit-A4F2 · 192.168.4.1",
     loginDefault: "Default: admin / 1234",

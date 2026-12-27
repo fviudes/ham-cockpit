@@ -1,0 +1,3 @@
+# Hot-plug: sobe o kiosk VFO quando HDMI (ou DisplayPort) fica connected.
+SUBSYSTEM=="drm", KERNEL=="card*-HDMI-*", ACTION=="change", ATTR{status}=="connected", TAG+="systemd", ENV{SYSTEMD_WANTS}+="ham-cockpit-vfo.service"
+SUBSYSTEM=="drm", KERNEL=="card*-DP-*", ACTION=="change", ATTR{status}=="connected", TAG+="systemd", ENV{SYSTEMD_WANTS}+="ham-cockpit-vfo.service"

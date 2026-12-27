@@ -2,7 +2,7 @@
 
 Pasta **pública** lida pelo card **Ham Cockpit** em Admin → Atualização.
 
-Versão atual neste canal: **0.1.20** (`version.json`).
+Versão atual neste canal: **0.1.20.01** (`version.json`).
 
 ## Versionamento
 
@@ -22,12 +22,12 @@ Cada pacote OTA é **cumulativo**: substitui o console inteiro. Basta aplicar a 
 
 ```json
 {
-  "version": "0.1.20",
+  "version": "0.1.20.01",
   "channel": "main",
-  "file": "ham-cockpit-0.1.20.tgz",
-  "sha256": "9f09496408450b66f2a2c333630b0e5fa1fab95c6f19b10f3f3253c25f82fb81",
-  "bytes": 5217811,
-  "notes": "OTA 0.1.20: monitor do MMDVM toca a voz decodificada no PC; monitor do rádio assume o alto-falante e desliga o do MMDVM."
+  "file": "ham-cockpit-0.1.20.01.tgz",
+  "sha256": "1c36ea221baed2898f57fc171aa6ab3807b665c177df45eba2b04bfeacafc466",
+  "bytes": 5219116,
+  "notes": "OTA 0.1.20.01: cockpit HDMI com detecção de monitor, hot-plug e tela VFO com cabeçalho da estação."
 }
 ```
 

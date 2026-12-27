@@ -1,6 +1,6 @@
 [Unit]
 Description=Ham Cockpit VFO HDMI (tela cheia no monitor)
-After=ham-cockpit.service nginx.service first-boot.service
+After=ham-cockpit.service nginx.service first-boot.service systemd-udev-settle.service
 Wants=ham-cockpit.service nginx.service
 Conflicts=getty@tty1.service
 OnFailure=getty@tty1.service
@@ -32,7 +32,7 @@ Environment=HOME=/home/hamcockpit
 Environment=GSETTINGS_BACKEND=memory
 Environment=GIO_USE_VFS=local
 Environment=NO_AT_BRIDGE=1
-ExecCondition=/bin/bash -c 'for f in /sys/class/drm/card*-HDMI-A-*/status; do [[ -r "$f" ]] && grep -qx connected "$f" && exit 0; done; exit 1'
+ExecCondition=/opt/ham-cockpit/bin/hdmi-connected.sh
 ExecStartPre=+/bin/mkdir -p /var/lib/hamcockpit/chromium /home/hamcockpit/.surf /home/hamcockpit/.cache
 ExecStartPre=+/bin/chown -R hamcockpit:hamcockpit /var/lib/hamcockpit/chromium /home/hamcockpit/.surf /home/hamcockpit/.cache
 ExecStart=/opt/ham-cockpit/bin/vfo-display-kiosk

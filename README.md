@@ -22,7 +22,7 @@ A imagem já é o **Ubuntu Server 24.04 LTS ARM64** com tudo instalado e habilit
 - ser2net + Hamlib (`127.0.0.1:4532`)
 - Access Point `Ham-Cockpit-XXXX` em **192.168.4.1** (2,4 GHz; sobe mesmo com cabo Ethernet)
 - SSH na porta **22** (usuários `hamcockpit` e `admin`)
-- HDMI: VFO em tela cheia; `CTRL+X` volta ao console; 10 min parado no CLI reabre o VFO
+- HDMI: cockpit VFO em tela cheia (`/console/vfo-display`); sobe com cabo conectado; `CTRL+X` volta ao console; 10 min parado no CLI reabre o VFO
 
 Não grave o Ubuntu vanilla e não rode `install-station.sh` nesta imagem — o sistema e os pacotes já vêm prontos no bake.
 

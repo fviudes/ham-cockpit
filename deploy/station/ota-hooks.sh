@@ -445,6 +445,18 @@ if [[ -d "$ROOT/systemd" ]]; then
     fi
   fi
   systemctl daemon-reload 2>/dev/null || true
+  if [[ -f "$ROOT/bin/hdmi-connected.sh" ]]; then
+    safe_install -m 0755 "$ROOT/bin/hdmi-connected.sh" /opt/ham-cockpit/bin/hdmi-connected.sh
+    sed -i 's/\r$//' /opt/ham-cockpit/bin/hdmi-connected.sh 2>/dev/null || true
+  fi
+  if [[ -f "$ROOT/udev/99-ham-cockpit-hdmi.rules" ]]; then
+    safe_install -m 0644 "$ROOT/udev/99-ham-cockpit-hdmi.rules" /etc/udev/rules.d/99-ham-cockpit-hdmi.rules
+    udevadm control --reload-rules 2>/dev/null || true
+  fi
+  if [[ -x /opt/ham-cockpit/bin/hdmi-connected.sh ]] && /opt/ham-cockpit/bin/hdmi-connected.sh; then
+    systemctl enable ham-cockpit-vfo.service ham-cockpit-vfo-idle.service 2>/dev/null || true
+    systemctl restart ham-cockpit-vfo.service 2>/dev/null || true
+  fi
   if [[ -f /etc/systemd/system/nextiondriver.service ]]; then
     systemctl enable nextiondriver.service 2>/dev/null || true
   fi
